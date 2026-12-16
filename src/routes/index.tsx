@@ -22,7 +22,7 @@ export const Route = createFileRoute("/")({
 });
 
 function Home() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const { q = "" } = Route.useSearch();
   const navigate = Route.useNavigate();
   const results = searchWords(q);
@@ -83,13 +83,13 @@ function Home() {
               type="search"
               value={q}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder={t("הקלד מילה באנגלית או פירוש בעברית…", "Enter an English word or Hebrew meaning…")}
-              className="h-12 rounded-xl bg-background pe-12 [&::-webkit-search-cancel-button]:appearance-none"
+              placeholder={t("הקלד מילה…", "Enter a word…")}
+              className={`h-12 rounded-xl bg-background text-start [&::-webkit-search-cancel-button]:appearance-none ${q ? lang === "he" ? "pl-12" : "pr-12" : ""}`}
               autoComplete="off"
-              dir="auto"
+              dir={q ? "auto" : lang === "he" ? "rtl" : "ltr"}
             />
             {q && (
-              <button type="button" aria-label={t("נקה חיפוש", "Clear search")} onClick={() => setQuery("")} className="absolute inset-y-0 end-0 grid w-12 place-items-center rounded-xl text-muted-foreground focus-visible:outline-2 focus-visible:outline-ring">
+              <button type="button" aria-label={t("נקה חיפוש", "Clear search")} onClick={() => setQuery("")} className={`absolute inset-y-0 grid w-12 place-items-center rounded-xl text-muted-foreground focus-visible:outline-2 focus-visible:outline-ring ${lang === "he" ? "left-0" : "right-0"}`}>
                 <X className="size-4" aria-hidden="true" />
               </button>
             )}
@@ -97,7 +97,7 @@ function Home() {
           <div role="status" className="mt-3 text-sm text-muted-foreground">
             {q.trim()
               ? results.length ? t(`נמצאו ${results.length} תוצאות`, `${results.length} results found`) : t("לא נמצאו מילים. נסה מילה אחרת או חלק ממילה.", "No words found. Try another word or part of a word.")
-              : t("חפש בכל הסטים ובכל דרגות הקושי, גם לפי חלק ממילה.", "Search every set and difficulty, including partial words.")}
+              : t("חפש באנגלית או בעברית בכל הסטים, גם לפי חלק ממילה.", "Search in English or Hebrew across all sets, including partial words.")}
           </div>
           {results.length > 0 && (
             <ul aria-label={t("תוצאות חיפוש", "Search results")} className="mt-3 max-h-80 space-y-2 overflow-y-auto">
