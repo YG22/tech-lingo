@@ -100,7 +100,7 @@ function Home() {
               : t("חפש באנגלית או בעברית בכל הסטים, גם לפי חלק ממילה.", "Search in English or Hebrew across all sets, including partial words.")}
           </div>
           {results.length > 0 && (
-            <ul aria-label={t("תוצאות חיפוש", "Search results")} className="mt-3 max-h-80 space-y-2 overflow-y-auto">
+            <ul aria-label={t("תוצאות חיפוש", "Search results")} className="scrollbar-gold mt-3 max-h-80 space-y-2 overflow-y-auto">
               {results.map((word) => (
                 <li key={`${word.en}|${word.he}`} className="rounded-xl border border-primary/20 bg-secondary/40 px-4 py-3">
                   <p dir="ltr" className="text-start font-semibold text-card-foreground">{word.en}</p>
