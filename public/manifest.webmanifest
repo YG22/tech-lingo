@@ -4,8 +4,8 @@
   "description": "לימוד מילים באנגלית טכנית ותרגול שאלות QA ותוכנה",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#3b82f6",
+  "background_color": "#032265",
+  "theme_color": "#032265",
   "lang": "he",
   "dir": "rtl",
   "icons": [

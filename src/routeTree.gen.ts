@@ -10,11 +10,11 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as WordsIndexRouteImport } from './routes/words.index'
-import { Route as SoftwareIndexRouteImport } from './routes/software.index'
 import { Route as QaIndexRouteImport } from './routes/qa.index'
-import { Route as SoftwareTopicRouteImport } from './routes/software.$topic'
 import { Route as QaTopicRouteImport } from './routes/qa.$topic'
+import { Route as SoftwareIndexRouteImport } from './routes/software.index'
+import { Route as SoftwareTopicRouteImport } from './routes/software.$topic'
+import { Route as WordsIndexRouteImport } from './routes/words.index'
 import { Route as WordsLevelIndexRouteImport } from './routes/words.$level.index'
 import { Route as WordsLevelSetIdIndexRouteImport } from './routes/words.$level.$setId.index'
 import { Route as WordsLevelSetIdModeRouteImport } from './routes/words.$level.$setId.$mode'
@@ -24,9 +24,14 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const WordsIndexRoute = WordsIndexRouteImport.update({
-  id: '/words/',
-  path: '/words/',
+const QaIndexRoute = QaIndexRouteImport.update({
+  id: '/qa/',
+  path: '/qa/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const QaTopicRoute = QaTopicRouteImport.update({
+  id: '/qa/$topic',
+  path: '/qa/$topic',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SoftwareIndexRoute = SoftwareIndexRouteImport.update({
@@ -34,19 +39,14 @@ const SoftwareIndexRoute = SoftwareIndexRouteImport.update({
   path: '/software/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const QaIndexRoute = QaIndexRouteImport.update({
-  id: '/qa/',
-  path: '/qa/',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const SoftwareTopicRoute = SoftwareTopicRouteImport.update({
   id: '/software/$topic',
   path: '/software/$topic',
   getParentRoute: () => rootRouteImport,
 } as any)
-const QaTopicRoute = QaTopicRouteImport.update({
-  id: '/qa/$topic',
-  path: '/qa/$topic',
+const WordsIndexRoute = WordsIndexRouteImport.update({
+  id: '/words/',
+  path: '/words/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const WordsLevelIndexRoute = WordsLevelIndexRouteImport.update({
@@ -156,11 +156,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/words/': {
-      id: '/words/'
-      path: '/words'
-      fullPath: '/words/'
-      preLoaderRoute: typeof WordsIndexRouteImport
+    '/qa/': {
+      id: '/qa/'
+      path: '/qa'
+      fullPath: '/qa/'
+      preLoaderRoute: typeof QaIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/qa/$topic': {
+      id: '/qa/$topic'
+      path: '/qa/$topic'
+      fullPath: '/qa/$topic'
+      preLoaderRoute: typeof QaTopicRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/software/': {
@@ -170,13 +177,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SoftwareIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/qa/': {
-      id: '/qa/'
-      path: '/qa'
-      fullPath: '/qa/'
-      preLoaderRoute: typeof QaIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/software/$topic': {
       id: '/software/$topic'
       path: '/software/$topic'
@@ -184,11 +184,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SoftwareTopicRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/qa/$topic': {
-      id: '/qa/$topic'
-      path: '/qa/$topic'
-      fullPath: '/qa/$topic'
-      preLoaderRoute: typeof QaTopicRouteImport
+    '/words/': {
+      id: '/words/'
+      path: '/words'
+      fullPath: '/words/'
+      preLoaderRoute: typeof WordsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/words/$level/': {
@@ -229,3 +229,13 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}
